@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وائل جمعة — مطوّر مواقع وأتمتة | Wael Gomaa</title>
+<meta name="description" content="وائل جمعة: مطوّر مواقع بيبني بـ HTML وCSS وJavaScript، وبكتب Python وC++ وJava. شغل حقيقي مفتوح لايف: أناقة، عيادتي، توب ٣٢، فيتكير.">
+<meta name="author" content="Wael Gomaa">
+<meta name="theme-color" content="#0B0B0C">
+<meta property="og:type" content="website">
+<meta property="og:title" content="وائل جمعة — مطوّر مواقع وأتمتة">
+<meta property="og:description" content="مواقع مبنية من الصفر، وأتمتة بـ Python. شوف الشغل لايف.">
+<meta property="og:image" content="og.jpg">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B0B0C'/%3E%3Cpath d='M14 22l7 22 8-15 8 15 7-22' fill='none' stroke='%23FF6B4A' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0B0B0C; --ink-2:#111113; --ink-3:#17171A;
+  --cream:#F3F0E9; --muted:#9B978E; --dim:#6E6B65;
+  --line:rgba(243,240,233,.11); --line-soft:rgba(243,240,233,.06);
+  --accent:#FF6B4A; --accent-soft:rgba(255,107,74,.12); --sand:#E7C27D;
+  --radius:18px; --radius-sm:12px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--ink);color:var(--cream);
+  font-family:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-weight:400;line-height:1.75;letter-spacing:0;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3,h4,p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+::selection{background:var(--accent);color:#0B0B0C}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;direction:ltr;unicode-bidi:isolate}
+
+/* ---------- ambient ---------- */
+.glow{position:fixed;inset:0;pointer-events:none;z-index:0}
+.glow::before,.glow::after{content:"";position:absolute;border-radius:50%;filter:blur(120px);opacity:.5}
+.glow::before{width:52vw;height:52vw;top:-18vw;left:-12vw;background:radial-gradient(circle,rgba(255,107,74,.18),transparent 62%)}
+.glow::after{width:46vw;height:46vw;top:38vw;right:-16vw;background:radial-gradient(circle,rgba(231,194,125,.10),transparent 62%)}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+main,header,footer{position:relative;z-index:2}
+
+/* ---------- header ---------- */
+header{position:fixed;top:0;inset-inline:0;z-index:50;transition:background .35s var(--ease),border-color .35s var(--ease),backdrop-filter .35s}
+header.solid{background:rgba(11,11,12,.82);backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--line-soft)}
+.nav{display:flex;align-items:center;gap:1.2rem;height:74px}
+.brand{display:flex;align-items:center;gap:.65rem;font-weight:600;font-size:1.02rem;letter-spacing:.01em}
+.brand .mark{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--ink-2)}
+.brand .mark svg{width:18px;height:18px}
+.brand small{display:block;font-family:'IBM Plex Mono',monospace;font-size:.62rem;color:var(--dim);letter-spacing:.14em;line-height:1.4}
+.nav nav{margin-inline-start:auto;display:none;gap:1.6rem;font-size:.92rem;color:var(--muted)}
+.nav nav a{position:relative;padding:.35rem 0;transition:color .25s}
+.nav nav a:hover{color:var(--cream)}
+.nav nav a::after{content:"";position:absolute;bottom:0;inset-inline-start:0;height:1px;width:0;background:var(--accent);transition:width .3s var(--ease)}
+.nav nav a:hover::after{width:100%}
+.nav .cta{margin-inline-start:auto;display:inline-flex;align-items:center;gap:.5rem;padding:.62rem 1.1rem;border:1px solid var(--line);border-radius:999px;font-size:.88rem;font-weight:500;transition:border-color .25s,background .25s,transform .25s}
+.nav .cta:hover{border-color:var(--accent);background:var(--accent-soft);transform:translateY(-1px)}
+.nav nav + .cta{margin-inline-start:1.2rem}
+
+/* ---------- badges ---------- */
+.avail{display:inline-flex;align-items:center;gap:.55rem;padding:.4rem .85rem .4rem .7rem;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.02);font-size:.8rem;color:var(--cream);letter-spacing:.01em}
+.avail .dot{width:7px;height:7px;border-radius:50%;background:#5BE49B;box-shadow:0 0 0 0 rgba(91,228,155,.55);animation:pulse 2.4s var(--ease) infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(91,228,155,.45)}70%{box-shadow:0 0 0 9px rgba(91,228,155,0)}100%{box-shadow:0 0 0 0 rgba(91,228,155,0)}}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(7rem,15vw,10rem) 0 clamp(3rem,6vw,5rem)}
+.hero-grid{display:grid;gap:clamp(2.5rem,5vw,4rem);align-items:center}
+.eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-bottom:1.6rem}
+.eyebrow .sep{width:26px;height:1px;background:var(--line)}
+.eyebrow .loc{font-size:.82rem;color:var(--muted)}
+h1{font-size:clamp(1.95rem,5.1vw,3.55rem);font-weight:600;line-height:1.26;letter-spacing:-.02em}
+h1 .line{display:block}
+h1 em{font-style:normal;color:var(--accent);position:relative;white-space:nowrap}
+h1 em::after{content:"";position:absolute;inset-inline:0;bottom:.06em;height:.055em;background:currentColor;opacity:.35;border-radius:2px}
+.lede{margin-top:1.5rem;font-size:clamp(1rem,2.4vw,1.14rem);color:var(--muted);max-width:46ch;line-height:1.85}
+.lede strong{color:var(--cream);font-weight:500}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:50px;padding:.85rem 1.5rem;border-radius:999px;font-size:.96rem;font-weight:500;transition:transform .25s var(--ease),background .25s,border-color .25s,box-shadow .25s}
+.btn svg{width:16px;height:16px;flex:none}
+.btn-primary{background:var(--accent);color:#150A06;font-weight:600;box-shadow:0 10px 30px -12px rgba(255,107,74,.7)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 36px -12px rgba(255,107,74,.8)}
+.btn-ghost{border:1px solid var(--line);color:var(--cream)}
+.btn-ghost:hover{border-color:rgba(243,240,233,.3);background:rgba(255,255,255,.03);transform:translateY(-2px)}
+.hero-note{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin-top:1.9rem;font-size:.8rem;color:var(--dim)}
+.hero-note span{display:inline-flex;align-items:center;gap:.45rem}
+.hero-note i{width:4px;height:4px;border-radius:50%;background:var(--accent);display:inline-block}
+
+/* ---------- hero card ---------- */
+.idcard{position:relative;border:1px solid var(--line);border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.012));padding:1.35rem 1.35rem 1.15rem;box-shadow:0 40px 80px -50px rgba(0,0,0,.9)}
+.idcard .bar{display:flex;align-items:center;gap:.45rem;padding-bottom:1rem;border-bottom:1px solid var(--line-soft);margin-bottom:1rem}
+.idcard .bar b{width:9px;height:9px;border-radius:50%;background:rgba(243,240,233,.16)}
+.idcard .bar b:first-child{background:var(--accent)}
+.idcard .bar span{margin-inline-start:auto;font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--dim);letter-spacing:.08em}
+.code{font-family:'IBM Plex Mono',monospace;font-size:.83rem;line-height:2.05;direction:ltr;text-align:left;color:#CFCBC2}
+.code .k{color:#8FA6C9}
+.code .s{color:#E7C27D}
+.code .c{color:#5F5C57}
+.code .v{color:#5BE49B}
+.idcard .foot{display:flex;align-items:center;gap:.5rem;margin-top:1.1rem;padding-top:1rem;border-top:1px solid var(--line-soft);font-size:.76rem;color:var(--dim)}
+
+/* ---------- marquee ---------- */
+.marquee{border-block:1px solid var(--line-soft);padding:.95rem 0;overflow:hidden;background:rgba(255,255,255,.012)}
+.marquee-track{display:flex;gap:2.6rem;width:max-content;animation:slide 34s linear infinite;direction:ltr}
+.marquee-track span{display:inline-flex;align-items:center;gap:2.6rem;font-size:.85rem;color:var(--muted);white-space:nowrap}
+.marquee-track span::after{content:"◆";color:var(--accent);font-size:.55rem;opacity:.8}
+@keyframes slide{to{transform:translateX(50%)}}
+
+/* ---------- sections ---------- */
+section{padding:clamp(4rem,9vw,7rem) 0}
+.sec-head{display:grid;gap:1rem;margin-bottom:clamp(2rem,5vw,3.2rem)}
+.kicker{display:flex;align-items:center;gap:.7rem;font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.18em;color:var(--accent);text-transform:uppercase}
+.kicker::before{content:"";width:22px;height:1px;background:currentColor;opacity:.6}
+h2{font-size:clamp(1.7rem,4.6vw,2.7rem);font-weight:600;line-height:1.3;letter-spacing:-.015em;max-width:22ch}
+.sec-head p{color:var(--muted);max-width:52ch;font-size:.98rem}
+
+/* ---------- services ---------- */
+.svc{display:grid;gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden}
+.svc-card{position:relative;background:var(--ink);padding:1.7rem 1.5rem;transition:background .35s var(--ease)}
+.svc-card:hover{background:var(--ink-2)}
+.svc-card .num{font-family:'IBM Plex Mono',monospace;font-size:.7rem;color:var(--dim);letter-spacing:.12em}
+.svc-card .ic{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line);border-radius:11px;margin:.9rem 0 1.1rem;color:var(--accent);transition:border-color .3s,background .3s}
+.svc-card:hover .ic{border-color:rgba(255,107,74,.4);background:var(--accent-soft)}
+.svc-card .ic svg{width:19px;height:19px}
+.svc-card h3{font-size:1.06rem;font-weight:600;margin-bottom:.45rem}
+.svc-card p{font-size:.89rem;color:var(--muted);line-height:1.8}
+
+/* ---------- work ---------- */
+.work-grid{display:grid;gap:1.4rem}
+.case{position:relative;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--ink-2);transition:border-color .35s,transform .45s var(--ease)}
+.case:hover{border-color:rgba(243,240,233,.24)}
+.case-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0E0E10;border-bottom:1px solid var(--line-soft)}
+.case-media img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .7s var(--ease)}
+.case:hover .case-media img{transform:scale(1.035)}
+.case-body{padding:1.4rem 1.4rem 1.5rem}
+.case-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.9rem}
+.tag{font-size:.72rem;padding:.28rem .6rem;border:1px solid var(--line);border-radius:6px;color:var(--muted);font-family:'IBM Plex Mono',monospace}
+.case h3{font-size:1.28rem;font-weight:600;margin-bottom:.5rem;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.case h3 .live{font-size:.66rem;font-family:'IBM Plex Mono',monospace;color:#5BE49B;border:1px solid rgba(91,228,155,.3);background:rgba(91,228,155,.08);padding:.18rem .45rem;border-radius:5px;letter-spacing:.06em}
+.case p{color:var(--muted);font-size:.92rem;line-height:1.85}
+.case-link{display:inline-flex;align-items:center;gap:.45rem;margin-top:1.15rem;font-size:.9rem;font-weight:500;color:var(--cream);border-bottom:1px solid rgba(243,240,233,.25);padding-bottom:.2rem;transition:color .25s,border-color .25s}
+.case-link:hover{color:var(--accent);border-color:var(--accent)}
+.case-link svg{width:14px;height:14px}
+/* editable placeholder */
+.case.is-placeholder{border-style:dashed;border-color:rgba(243,240,233,.16);background:transparent;display:grid;place-items:center;min-height:260px;text-align:center;padding:2rem 1.5rem}
+.case.is-placeholder:hover{border-color:rgba(255,107,74,.35);transform:none}
+.case.is-placeholder .ph-plus{width:44px;height:44px;border-radius:50%;border:1px dashed rgba(243,240,233,.25);display:grid;place-items:center;margin:0 auto 1rem;color:var(--dim);font-size:1.2rem}
+.case.is-placeholder h3{font-size:1rem;color:var(--muted);font-weight:500;justify-content:center}
+.case.is-placeholder p{font-size:.82rem;color:var(--dim);margin-top:.4rem}
+
+/* ---------- channel ---------- */
+.channel{border:1px solid var(--line);border-radius:var(--radius);padding:clamp(1.6rem,4vw,2.6rem);background:
+  radial-gradient(120% 140% at 100% 0%,rgba(255,107,74,.10),transparent 55%),var(--ink-2)}
+.channel-inner{display:grid;gap:1.8rem;align-items:center}
+.channel .yt{display:inline-flex;align-items:center;gap:.7rem;font-family:'IBM Plex Mono',monospace;font-size:.74rem;color:var(--muted);letter-spacing:.1em}
+.channel .yt svg{width:26px;height:26px;color:var(--accent)}
+.channel h3{font-size:clamp(1.4rem,3.6vw,1.9rem);font-weight:600;margin:.9rem 0 .6rem}
+.channel p{color:var(--muted);font-size:.95rem;max-width:48ch}
+.channel .meta{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
+.channel .meta span{font-size:.76rem;color:var(--dim);border:1px solid var(--line);border-radius:6px;padding:.3rem .6rem}
+
+/* ---------- contact ---------- */
+.contact{border-top:1px solid var(--line-soft)}
+.contact-box{display:grid;gap:2rem}
+.contact h2{max-width:26ch}
+.mailrow{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;margin-top:1.8rem}
+.mailrow .btn{min-height:52px}
+.copy{display:inline-flex;align-items:center;gap:.5rem;min-height:52px;padding:.8rem 1.1rem;border:1px solid var(--line);border-radius:999px;font-size:.85rem;color:var(--muted);transition:border-color .25s,color .25s}
+.copy:hover{border-color:rgba(243,240,233,.3);color:var(--cream)}
+.copy svg{width:15px;height:15px}
+.copy.done{color:#5BE49B;border-color:rgba(91,228,155,.35)}
+.contact .fine{margin-top:1.4rem;font-size:.82rem;color:var(--dim)}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line-soft);padding:2rem 0 2.6rem}
+.foot{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;font-size:.82rem;color:var(--dim)}
+.foot .sig{display:flex;align-items:center;gap:.6rem}
+.foot .sig b{color:var(--cream);font-weight:500}
+.foot a:hover{color:var(--cream)}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}
+.hero .line{display:block;opacity:0;transform:translateY(26px);animation:rise .95s var(--ease) forwards}
+.hero .line:nth-child(1){animation-delay:.05s}
+.hero .line:nth-child(2){animation-delay:.15s}
+.hero .line:nth-child(3){animation-delay:.25s}
+@keyframes rise{to{opacity:1;transform:none}}
+.fade-up{opacity:0;animation:fadeUp .9s var(--ease) forwards}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal,.hero .line,.fade-up{opacity:1;transform:none}
+}
+
+/* ---------- responsive ---------- */
+@media (min-width:640px){
+  .svc{grid-template-columns:repeat(2,1fr)}
+  .work-grid{grid-template-columns:1fr}
+}
+@media (min-width:900px){
+  .nav nav{display:flex}
+  .nav .cta{margin-inline-start:0}
+  .hero-grid{grid-template-columns:1.35fr .9fr}
+  .svc{grid-template-columns:repeat(3,1fr)}
+  .work-grid{grid-template-columns:1.55fr .85fr}
+  .case.is-placeholder{min-height:100%}
+  .channel-inner{grid-template-columns:1.6fr auto;gap:2.5rem}
+  .contact-box{grid-template-columns:1.4fr .8fr;align-items:end}
+  h2{max-width:26ch}
+}
+@media (max-width:899px){
+  .nav nav{display:none}
+  .nav .cta{margin-inline-start:auto}
+  .brand small{display:none}
+}
+
+/* ---------- language ---------- */
+html[data-lang="en"] [data-lang="ar"]{display:none!important}
+html[data-lang="ar"] [data-lang="en"]{display:none!important}
+.arr{transition:transform .25s var(--ease)}
+html[dir="ltr"] .arr{transform:scaleX(-1)}
+.langbtn{display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:38px;padding:0 .75rem;border:1px solid var(--line);border-radius:999px;font-size:.78rem;font-family:'IBM Plex Mono',monospace;letter-spacing:.04em;color:var(--muted);transition:border-color .25s,color .25s,background .25s}
+.langbtn:hover{border-color:var(--accent);color:var(--cream);background:var(--accent-soft)}
+
+/* ---------- work grid override ---------- */
+.work-grid{grid-template-columns:1fr}
+@media (min-width:760px){.work-grid{grid-template-columns:repeat(2,1fr)}}
+.case h3{font-size:1.2rem}
+.case-media{aspect-ratio:16/10}
+
+/* ---------- skills ---------- */
+.skill-list{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.9rem}
+.skill-list li{font-family:'IBM Plex Mono',monospace;font-size:.78rem;color:var(--cream);border:1px solid var(--line);border-radius:8px;padding:.32rem .6rem;background:rgba(255,255,255,.02)}
+
+/* ---------- contact form ---------- */
+.cform{display:grid;gap:.85rem;max-width:520px;margin-top:1.6rem}
+.cform .field{display:grid;gap:.35rem}
+.cform label{font-size:.82rem;color:var(--muted)}
+.cform input,.cform textarea{width:100%;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:.8rem .95rem;color:var(--cream);font:inherit;font-size:.95rem;line-height:1.6;resize:vertical}
+.cform input:focus,.cform textarea:focus{outline:2px solid var(--accent);outline-offset:2px}
+.cform .row2{display:grid;gap:.85rem}
+@media (min-width:560px){.cform .row2{grid-template-columns:1fr 1fr}}
+.cform .fine{font-size:.78rem;color:var(--dim);margin:0;line-height:1.7}
+.cform .btn{justify-self:start}
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#top" class="brand" aria-label="Wael Gomaa">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l4 12 5-9 5 9 4-12" stroke="#FF6B4A"/></svg>
+      </span>
+      <span><span data-lang="ar">وائل جمعة</span><span data-lang="en">Wael Gomaa</span><small>WAEL GOMAA</small></span>
+    </a>
+    <nav aria-label="sections">
+      <a href="#work"><span data-lang="ar">الأعمال</span><span data-lang="en">Work</span></a>
+      <a href="#skills"><span data-lang="ar">المهارات</span><span data-lang="en">Skills</span></a>
+      <a href="#channel"><span data-lang="ar">القناة</span><span data-lang="en">Channel</span></a>
+      <a href="#contact"><span data-lang="ar">تواصل</span><span data-lang="en">Contact</span></a>
+    </nav>
+    <button class="langbtn" id="langBtn" type="button" aria-label="Switch language">EN</button>
+    <a class="cta" href="#contact">
+      <span data-lang="ar">كلّمني</span><span data-lang="en">Hire me</span>
+      <svg class="arr" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow fade-up" style="transform:translateY(14px)">
+          <span class="avail"><span class="dot" aria-hidden="true"></span><span data-lang="ar">متاح للشغل</span><span data-lang="en">Available for work</span></span>
+          <span class="sep" aria-hidden="true"></span>
+          <span class="loc"><span data-lang="ar">مصر · بشتغل عن بُعد</span><span data-lang="en">Egypt · working remotely</span></span>
+        </div>
+        <h1>
+          <span class="line" data-lang="ar">ببني مواقع من الصفر،</span>
+          <span class="line" data-lang="ar">وبكتب سكربتات بتختصر</span>
+          <span class="line" data-lang="ar">ساعات من <em>الشغل المتكرر</em>.</span>
+          <span class="line" data-lang="en">I build websites,</span>
+          <span class="line" data-lang="en">and write scripts that cut</span>
+          <span class="line" data-lang="en">hours of <em>repetitive work</em>.</span>
+        </h1>
+        <p class="lede" data-lang="ar">
+          أنا <strong>وائل جمعة</strong> — بكتب كود بـ <bdi><strong>HTML</strong></bdi> و <bdi><strong>CSS</strong></bdi> و <bdi><strong>JavaScript</strong></bdi>،
+          وبشتغل بـ <bdi><strong>Python</strong></bdi> و <bdi><strong>C++</strong></bdi> و <bdi><strong>Java</strong></bdi>. كل مشروع تحت شغل حقيقي،
+          مفتوح لايف تقدر تفتحه من موبايلك وتجرّبه بنفسك.
+        </p>
+        <p class="lede" data-lang="en">
+          I'm <strong>Wael Gomaa</strong> — I write code in <strong>HTML, CSS and JavaScript</strong>,
+          and work with <strong>Python, C++ and Java</strong>. Everything below is real work,
+          live and open, so you can open it on your phone and try it yourself.
+        </p>
+        <div class="hero-actions fade-up" style="animation-delay:.45s">
+          <a class="btn btn-primary" href="#work">
+            <span data-lang="ar">شوف شغلي</span><span data-lang="en">See my work</span>
+            <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#contact"><span data-lang="ar">كلّمني</span><span data-lang="en">Get in touch</span></a>
+        </div>
+        <div class="hero-note fade-up" style="animation-delay:.55s">
+          <span><i aria-hidden="true"></i><span data-lang="ar">مواقع وواجهات</span><span data-lang="en">Websites &amp; UI</span></span>
+          <span><i aria-hidden="true"></i><span data-lang="ar">أتمتة بـ <bdi>Python</bdi></span><span data-lang="en">Python automation</span></span>
+          <span><i aria-hidden="true"></i><span data-lang="ar">عربي / إنجليزي</span><span data-lang="en">Arabic / English</span></span>
+        </div>
+      </div>
+
+      <aside class="idcard fade-up" style="animation-delay:.3s" aria-label="profile">
+        <div class="bar">
+          <b aria-hidden="true"></b><b aria-hidden="true"></b><b aria-hidden="true"></b>
+          <span>profile.json</span>
+        </div>
+        <pre class="code">{
+  <span class="k">"name"</span>: <span class="s">"Wael Gomaa"</span>,
+  <span class="k">"role"</span>: <span class="s">"web developer"</span>,
+  <span class="k">"langs"</span>: [<span class="s">"C++"</span>, <span class="s">"Python"</span>, <span class="s">"Java"</span>],
+  <span class="k">"web"</span>: [<span class="s">"HTML"</span>, <span class="s">"CSS"</span>, <span class="s">"JS"</span>],
+  <span class="k">"automation"</span>: <span class="s">"Python"</span>,
+  <span class="k">"channel"</span>: <span class="s">"@Wael_Code"</span>,
+  <span class="k">"available"</span>: <span class="v">true</span>
+}</pre>
+        <div class="foot">
+          <span aria-hidden="true" style="width:6px;height:6px;border-radius:50%;background:#5BE49B;display:inline-block"></span>
+          <span data-lang="ar">مصر · شغل عن بُعد</span><span data-lang="en">Egypt · remote work</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>C++</span><span>Python</span><span>Java</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python automation</span><span>Responsive UI</span>
+      <span>C++</span><span>Python</span><span>Java</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python automation</span><span>Responsive UI</span>
+    </div>
+  </div>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">01 — <span data-lang="ar">الأعمال</span><span data-lang="en">Work</span></span>
+        <h2><span data-lang="ar">شغل حقيقي، تقدر تفتحه وتجرّبه</span><span data-lang="en">Real work you can open and try</span></h2>
+        <p data-lang="ar">كل مشروع هنا لينك لايف شغال دلوقتي — دوس وافتحه من موبايلك.</p>
+        <p data-lang="en">Every project below is a live link running right now — tap it and open it on your phone.</p>
+      </div>
+      <div class="work-grid">
+
+        <article class="case reveal d1">
+          <div class="case-media">
+            <img src="work-anaqa-bags-store.jpg" width="1280" height="800" alt="أناقة — متجر شنط أونلاين" decoding="async">
+          </div>
+          <div class="case-body">
+            <div class="case-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+            <h3><span data-lang="ar">أناقة — متجر شنط أونلاين</span><span data-lang="en">Anaqa — online bags store</span> <span class="live">LIVE</span></h3>
+            <p data-lang="ar">متجر كامل من الصفر: كتالوج بفلترة وبحث، صفحة لكل شنطة بالصور والألوان والمقاسات، وسلة بتجمّع الطلب كله في رسالة واتساب واحدة. من غير أي مكتبات جاهزة.</p>
+            <p data-lang="en">A full store built from scratch: filterable catalogue with search, a page per bag with photos, colours and sizes, and a cart that collects the whole order into one WhatsApp message. No frameworks.</p>
+            <a class="case-link" href="https://anaqa-bags-store.surge.sh" target="_blank" rel="noopener">
+              <span data-lang="ar">افتح الموقع</span><span data-lang="en">Open the site</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="case reveal d2">
+          <div class="case-media">
+            <img src="work-eyadaty.jpg" width="1280" height="800" alt="عيادتي — نظام حجز مواعيد العيادات" decoding="async">
+          </div>
+          <div class="case-body">
+            <div class="case-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+            <h3><span data-lang="ar">عيادتي — نظام حجز مواعيد</span><span data-lang="en">Eyadaty — clinic booking system</span> <span class="live">LIVE</span></h3>
+            <p data-lang="ar">نظام حجز للعيادات في ٦ خطوات: الفرع، الطبيب، الخدمة، اليوم، الميعاد، والبيانات. وفيه لوحة إدارة بالمواعيد والتقارير، وكل البيانات محفوظة في المتصفح من غير سيرفر.</p>
+            <p data-lang="en">A six-step clinic booking flow: branch, doctor, service, day, time, details. Includes an admin panel with appointments and reports, with all data stored in the browser and no server needed.</p>
+            <a class="case-link" href="https://eyadaty.surge.sh" target="_blank" rel="noopener">
+              <span data-lang="ar">افتح الموقع</span><span data-lang="en">Open the site</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="case reveal d3">
+          <div class="case-media">
+            <img src="work-top32.jpg" width="1280" height="800" alt="عيادة توب ٣٢ للأسنان" decoding="async">
+          </div>
+          <div class="case-body">
+            <div class="case-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+            <h3><span data-lang="ar">توب ٣٢ — موقع عيادة أسنان</span><span data-lang="en">Top 32 — dental clinic site</span> <span class="live">LIVE</span></h3>
+            <p data-lang="ar">موقع تعريفي لعيادة أسنان: الخدمات، الأطباء، معرض صور، وحجز موعد، بتصميم متجاوب مع الموبايل واتجاه عربي كامل.</p>
+            <p data-lang="en">A dental clinic site: services, doctors, a photo gallery and appointment booking, with a mobile-first responsive layout and full right-to-left support.</p>
+            <a class="case-link" href="https://top32-dental.surge.sh" target="_blank" rel="noopener">
+              <span data-lang="ar">افتح الموقع</span><span data-lang="en">Open the site</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="case reveal d4">
+          <div class="case-media">
+            <img src="work-vetcare.jpg" width="1280" height="800" alt="VetCare — حجز مواعيد عيادة بيطرية" decoding="async">
+          </div>
+          <div class="case-body">
+            <div class="case-tags"><span class="tag">React</span><span class="tag">htm</span><span class="tag">JavaScript</span></div>
+            <h3><span data-lang="ar">فيتكير — حجز مواعيد بيطرية</span><span data-lang="en">VetCare — vet booking demo</span> <span class="live">LIVE</span></h3>
+            <p data-lang="ar">تطبيق حجز لعيادة بيطرية بـ React: اختيار الحيوان والخدمة والميعاد، ومنع الحجز المزدوج، وتأكيد برقم مرجعي، مع لوحة إدارة للمواعيد.</p>
+            <p data-lang="en">A React booking app for a vet clinic: pick the animal, service and slot, with double-booking protection, a reference number on confirmation and an admin view.</p>
+            <a class="case-link" href="https://vetcare-demo.surge.sh" target="_blank" rel="noopener">
+              <span data-lang="ar">افتح الموقع</span><span data-lang="en">Open the site</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">02 — <span data-lang="ar">المهارات</span><span data-lang="en">Skills</span></span>
+        <h2><span data-lang="ar">اللي بشتغل بيه فعلًا</span><span data-lang="en">What I actually work with</span></h2>
+        <p data-lang="ar">مش قايمة حاجات قريت عنها — دي الأدوات اللي بنيت بيها المشاريع اللي فوق.</p>
+        <p data-lang="en">Not a list I read about — these are the tools behind the projects above.</p>
+      </div>
+      <div class="svc reveal d1">
+        <article class="svc-card">
+          <span class="num">01</span>
+          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 18l-5-6 5-6M16 6l5 6-5 6"/></svg></div>
+          <h3><span data-lang="ar">الويب</span><span data-lang="en">The web</span></h3>
+          <p data-lang="ar">مواقع وواجهات متجاوبة مع الموبايل، من الصفر وبمنطق عربي وإنجليزي.</p>
+          <p data-lang="en">Responsive websites and interfaces, built from scratch, in Arabic and English.</p>
+          <ul class="skill-list"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        </article>
+        <article class="svc-card">
+          <span class="num">02</span>
+          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M4.2 7.5l3.5 2M16.3 14.5l3.5 2M4.2 16.5l3.5-2M16.3 9.5l3.5-2"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <h3><span data-lang="ar">لغات البرمجة</span><span data-lang="en">Languages</span></h3>
+          <p data-lang="ar">أساس قوي في اللغات، وحل مسائل، وشغل على المنطق والخوارزميات.</p>
+          <p data-lang="en">A solid base in programming languages, problem solving and algorithms.</p>
+          <ul class="skill-list"><li>C++</li><li>Python</li><li>Java</li></ul>
+        </article>
+        <article class="svc-card">
+          <span class="num">03</span>
+          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><circle cx="18" cy="17" r="3"/></svg></div>
+          <h3><span data-lang="ar">الأتمتة</span><span data-lang="en">Automation</span></h3>
+          <p data-lang="ar">سكربتات Python بتختصر الشغل المتكرر وتقلّل الغلط اليدوي.</p>
+          <p data-lang="en">Python scripts that cut repetitive work and reduce manual mistakes.</p>
+          <ul class="skill-list"><li>Python</li><li>Automation</li><li>Data handling</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="channel">
+    <div class="wrap">
+      <div class="channel reveal">
+        <div class="channel-inner">
+          <div>
+            <span class="yt">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 00-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 002.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 001.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 001.8-1.8C22 15.2 22 12 22 12s0-3.2-.4-4.8zM10 15.5v-7l6 3.5-6 3.5z"/></svg>
+              <span data-lang="ar">قناة يوتيوب</span><span data-lang="en">YouTube channel</span>
+            </span>
+            <h3><span data-lang="ar">وائل كود — برمجة بالعربي</span><span data-lang="en">Wael Code — programming in Arabic</span></h3>
+            <p data-lang="ar">قناة بشرح فيها البرمجة والتطوير بالعربي، بطريقة مباشرة ومن غير لف ودوران.</p>
+            <p data-lang="en">A channel where I explain programming and development in Arabic, straight to the point.</p>
+            <div class="meta">
+              <span data-lang="ar">شرح برمجة</span><span data-lang="en">Programming</span>
+              <span data-lang="ar">بالعربي</span><span data-lang="en">In Arabic</span>
+              <span>@Wael_Code</span>
+            </div>
+          </div>
+          <a class="btn btn-ghost" href="https://www.youtube.com/@Wael_Code" target="_blank" rel="noopener">
+            <span data-lang="ar">زور القناة</span><span data-lang="en">Visit the channel</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap contact-box">
+      <div class="reveal">
+        <span class="kicker">03 — <span data-lang="ar">تواصل</span><span data-lang="en">Contact</span></span>
+        <h2 style="margin-top:1rem"><span data-lang="ar">عندك فكرة؟ اكتبلي.</span><span data-lang="en">Got a project? Tell me about it.</span></h2>
+        <p class="lede" style="margin-top:1rem" data-lang="ar">اكتب اللي محتاجه تحت، والزرار هيفتح برنامج الإيميل عندك والرسالة جاهزة. هرد عليك بالخطة والوقت.</p>
+        <p class="lede" style="margin-top:1rem" data-lang="en">Write what you need below; the button opens your mail app with the message ready. I'll reply with a plan and a timeline.</p>
+        <form class="cform" id="contactForm" novalidate>
+          <div class="row2">
+            <div class="field">
+              <label for="cName"><span data-lang="ar">اسمك</span><span data-lang="en">Your name</span></label>
+              <input id="cName" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="cMail"><span data-lang="ar">إيميلك</span><span data-lang="en">Your email</span></label>
+              <input id="cMail" name="email" type="email" autocomplete="email" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="cMsg"><span data-lang="ar">تفاصيل الشغل</span><span data-lang="en">Project details</span></label>
+            <textarea id="cMsg" name="message" rows="4" required></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            <span data-lang="ar">ابعت الرسالة</span><span data-lang="en">Send the message</span>
+          </button>
+          <p class="fine" id="formNote" data-lang="ar">الرسالة بتتفتح في برنامج الإيميل عندك، مش بتتبعت من الموقع.</p>
+          <p class="fine" data-lang="en">The message opens in your own mail app; nothing is sent from the site.</p>
+        </form>
+        <div class="mailrow">
+          <button class="copy" id="copyMail" type="button" aria-label="Copy email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg>
+            <span id="copyLabel" class="mono">wael03673@gmail.com</span>
+          </button>
+        </div>
+      </div>
+      <div class="reveal d2" style="align-self:end">
+        <div class="idcard" style="padding:1.2rem">
+          <div class="bar"><b aria-hidden="true"></b><b aria-hidden="true"></b><b aria-hidden="true"></b><span>status</span></div>
+          <p style="font-size:.9rem;color:var(--muted);line-height:2">
+            <span style="color:#5BE49B">●</span> <span data-lang="ar">متاح لمشاريع جديدة</span><span data-lang="en">Open to new projects</span><br>
+            <span style="color:var(--dim)">●</span> <span data-lang="ar">بالعربي والإنجليزي</span><span data-lang="en">Arabic and English</span><br>
+            <span style="color:var(--dim)">●</span> <span data-lang="ar">شغل عن بُعد من مصر</span><span data-lang="en">Remote, from Egypt</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="sig">
+      <b>وائل جمعة</b>
+      <span>·</span>
+      <span class="mono" style="font-size:.75rem">WAEL GOMAA</span>
+    </div>
+    <div style="display:flex;gap:1.2rem;flex-wrap:wrap">
+      <a href="https://www.youtube.com/@Wael_Code" target="_blank" rel="noopener"><span data-lang="ar">يوتيوب</span><span data-lang="en">YouTube</span></a>
+      <a href="mailto:wael03673@gmail.com"><span data-lang="ar">الإيميل</span><span data-lang="en">Email</span></a>
+      <span>© <span id="yr">2026</span></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var langBtn = document.getElementById('langBtn');
+  function setLang(l){
+    root.setAttribute('data-lang', l);
+    root.setAttribute('lang', l);
+    root.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
+    if (langBtn) langBtn.textContent = l === 'ar' ? 'EN' : 'عربي';
+    try { localStorage.setItem('wg-lang', l); } catch(e){}
+  }
+  var saved = 'ar';
+  try { saved = localStorage.getItem('wg-lang') || 'ar'; } catch(e){}
+  setLang(saved === 'en' ? 'en' : 'ar');
+  if (langBtn) langBtn.addEventListener('click', function(){
+    setLang(root.getAttribute('data-lang') === 'ar' ? 'en' : 'ar');
+  });
+
+  var header = document.querySelector('header');
+  var onScroll = function(){ header.classList.toggle('solid', window.scrollY > 24); };
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -12% 0px', threshold:0.12});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  var mail = 'wael03673@gmail.com';
+  var btn = document.getElementById('copyMail');
+  var label = document.getElementById('copyLabel');
+  if (btn){
+    btn.addEventListener('click', function(){
+      var done = function(){
+        btn.classList.add('done');
+        label.textContent = root.getAttribute('data-lang') === 'en' ? 'Copied ✓' : 'اتنسخ ✓';
+        setTimeout(function(){ btn.classList.remove('done'); label.textContent = mail; }, 2200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(mail).then(done, done);
+      } else {
+        var t = document.createElement('textarea');
+        t.value = mail; document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); } catch(e){}
+        document.body.removeChild(t); done();
+      }
+    });
+  }
+
+  var form = document.getElementById('contactForm');
+  var note = document.getElementById('formNote');
+  if (form){
+    form.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var name = (document.getElementById('cName').value || '').trim();
+      var email = (document.getElementById('cMail').value || '').trim();
+      var msg = (document.getElementById('cMsg').value || '').trim();
+      if (!name || !msg){
+        if (note){
+          note.textContent = root.getAttribute('data-lang') === 'en'
+            ? 'Write your name and the project details first.'
+            : 'اكتب اسمك وتفاصيل الشغل الأول.';
+          note.style.color = '#FF6B4A';
+        }
+        return;
+      }
+      var isEn = root.getAttribute('data-lang') === 'en';
+      var subject = isEn ? 'New project — ' + name : 'شغل جديد — ' + name;
+      var body = (isEn ? 'Name: ' : 'الاسم: ') + name + '\n' +
+                 (isEn ? 'Email: ' : 'الإيميل: ') + email + '\n\n' + msg;
+      window.location.href = 'mailto:' + mail + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    });
+  }
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
